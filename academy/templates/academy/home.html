@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Okurmen Academy - Home</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            background-color: #4caf50;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #4caf50;
+        }
+
+        .card p {
+            margin: 0.5rem 0;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+            object-fit: cover;
+            height: 150px; /* фиксированная высота, чтобы красиво смотрелось */
+        }
+
+        footer {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        footer a {
+            text-decoration: none;
+            background-color: #8bc34a;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        footer a:hover {
+            background-color: #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <header>Okurmen Academy</header>
+    <main>
+        {% for building in buildings %}
+        <div class="card">
+            <h3>{{ building.name }}</h3>
+            <p><strong>Address:</strong> {{ building.address }}</p>
+            {% if building.image %}
+            <img src="{{ building.image.url }}" alt="{{ building.name }}">
+            {% else %}
+            <p>No image available.</p>
+            {% endif %}
+        </div>
+        {% empty %}
+        <p>No buildings available.</p>
+        {% endfor %}
+    </main>
+
+    <footer>
+        <a href="{% url 'api-root' %}">Go to API Root</a>
+    </footer>
+</body>
+</html>

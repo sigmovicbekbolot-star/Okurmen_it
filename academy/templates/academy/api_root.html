@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Okurmen Academy - API Root</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            background-color: #4caf50;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        main {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 1rem 0;
+        }
+
+        a {
+            text-decoration: none;
+            display: block;
+            background-color: #8bc34a;
+            color: white;
+            text-align: center;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        a:hover {
+            background-color: #4caf50;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+        footer a:hover {
+            background-color: #bdbdbd;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        Okurmen Academy - API Root
+    </header>
+    <main>
+        <ul>
+            <li><a href="{{ buildings_url }}">Buildings</a></li>
+            <li><a href="{{ teachers_url }}">Teachers</a></li>
+            <li><a href="{{ groups_url }}">Groups</a></li>
+            <li><a href="{{ students_url }}">Students</a></li>
+        </ul>
+
+        <footer>
+            <a href="{% url 'home' %}">Back to Home</a>
+        </footer>
+    </main>
+</body>
+</html>
